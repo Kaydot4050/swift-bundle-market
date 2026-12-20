@@ -331,6 +331,9 @@ export type Database = {
           failure_reason: string | null
           id: string
           idempotency_key: string
+          investigated_at: string | null
+          investigated_by: string | null
+          investigation_note: string | null
           network_id: string
           network_name: string
           paid_at: string | null
@@ -358,6 +361,9 @@ export type Database = {
           failure_reason?: string | null
           id?: string
           idempotency_key: string
+          investigated_at?: string | null
+          investigated_by?: string | null
+          investigation_note?: string | null
           network_id: string
           network_name: string
           paid_at?: string | null
@@ -384,6 +390,9 @@ export type Database = {
           failure_reason?: string | null
           id?: string
           idempotency_key?: string
+          investigated_at?: string | null
+          investigated_by?: string | null
+          investigation_note?: string | null
           network_id?: string
           network_name?: string
           paid_at?: string | null
@@ -404,6 +413,13 @@ export type Database = {
             columns: ["bundle_id"]
             isOneToOne: false
             referencedRelation: "bundles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "admin_customer_summary"
             referencedColumns: ["id"]
           },
           {
@@ -613,7 +629,22 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      admin_customer_summary: {
+        Row: {
+          created_at: string | null
+          email: string | null
+          full_name: string | null
+          id: string | null
+          last_order_at: string | null
+          order_count: number | null
+          staff_notes: string | null
+          status: Database["public"]["Enums"]["customer_status"] | null
+          total_spent_pesewas: number | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       admin_daily_sales: {

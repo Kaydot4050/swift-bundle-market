@@ -15,6 +15,13 @@
       "when": 1797725823096,
       "tag": "0001_index_order_catalogue_relationships",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797726267076,
+      "tag": "0002_add_order_investigation_and_customer_summary",
+      "breakpoints": true
     }
   ]
 }
