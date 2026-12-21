@@ -4,18 +4,20 @@ import { guestOrderSchema, supportSchema, trackOrderSchema } from "./validation"
 export const createGuestOrder = createServerFn({ method: "POST" })
   .inputValidator((data) => guestOrderSchema.parse(data))
   .handler(async () => {
-    // Fail closed until the order service and payment connection are ready.
-    throw new Error("Checkout is not available yet. No payment has been taken.");
+    // Fail closed until a verified payment provider is connected.
+    throw new Error("Online payment is not available yet. Your order was not placed and no payment was taken.");
   });
 
 export const trackGuestOrder = createServerFn({ method: "GET" })
   .inputValidator((data) => trackOrderSchema.parse(data))
-  .handler(async () => {
-    throw new Error("Order tracking is not available yet.");
+  .handler(async ({ data }) => {
+    const { findGuestOrder } = await import("./order.server");
+    return findGuestOrder(data);
   });
 
 export const submitSupportRequest = createServerFn({ method: "POST" })
   .inputValidator((data) => supportSchema.parse(data))
-  .handler(async () => {
-    throw new Error("Support requests are not available yet. Your message has not been sent.");
+  .handler(async ({ data }) => {
+    const { createSupportSubmission } = await import("./order.server");
+    return createSupportSubmission(data);
   });
